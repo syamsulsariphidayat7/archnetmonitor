@@ -3,7 +3,7 @@
 Phase tracker for this repo. Update after each milestone. Current phase:
 **Development**.
 
-Last updated: 2026-11-06
+Last updated: 2026-11-30
 
 ## Phase tracker
 
@@ -129,6 +129,39 @@ with the RAM/swap/CPU resources in the bar.
   `quickshell -p settings.qml` with `currentPage` forced to the Custom page
   loads with no `CustomConfig` errors; `python3 -m json.tool` + duplicate-key
   check pass on both locale files.
+
+### ✅ M6 — Startup defaults: pointer size + boot volume (done, 2026-11-30)
+
+- **Pointer size** (Settings → Custom → "Startup defaults"). Hyprland 0.57 has
+  no `cursor:size` option (`hyprctl getoption cursor:size` → "no such option",
+  `hyprctl keyword cursor:size` → "unknown request"), so the size is applied via
+  `hyprctl setcursor <theme> <px>`. The theme still comes from
+  `~/.config/hypr/custom/env.lua` (`cursorTheme`); the size is written back
+  there as `cursorSize`, which the user's `custom/execs.lua` already reads at
+  boot and which feeds `XCURSOR_SIZE`/`HYPRCURSOR_SIZE`.
+- **Boot volume** — `Config.options.audio.bootVolume` (default 80). A managed
+  block in `~/.config/hypr/custom/execs.lua` sets the default sink to the chosen
+  percentage on `hyprland.start`. It ramps in 5 % steps so Quickshell's earbang
+  protection (`audio.protection.maxAllowedIncrease`, default 10) never treats
+  the jump as a bang and reverts it.
+- **Persistence** is handled by `scripts/hyprland/boot-defaults.sh`
+  (`pointer-size` / `volume` targets): it applies the value live and rewrites the
+  Hyprland custom files, so the value survives reboots and dots-hyprland
+  updates. The managed volume block is delimited by
+  `-- BEGIN/END bariska-boot-defaults: volume` markers, so re-runs are
+  idempotent and the user's own `execs.lua` content is preserved.
+- **Wiring:** `services/BootDefaults.qml` (singleton) calls the script;
+  `modules/common/Config.qml` gains `pointer.size` and `audio.bootVolume`;
+  `modules/settings/CustomConfig.qml` gains the "Startup defaults" section.
+- **i18n:** 5 new keys in `en_US.json`, mirrored into `id_ID.json`
+  ("Startup defaults", "Pointer size (px)", "Boot volume (%)", two tooltips);
+  the intro line key was updated in both locales.
+- **Live:** applied `cursorSize = 18` in `custom/env.lua` and `bootVolume: 98`,
+  and ran the script for real (default sink now at `0.98`). `bash -n` passes,
+  the generated `execs.lua` passes `luac -p`.
+- **Important:** `HyprlandConfig.set` (settings pages that write Hyprland options)
+  goes through `hyprctl eval`-style Lua (`hl.config(...)`) on this fork, because
+  `hyprctl keyword` returns "unknown request" on Hyprland 0.57.2 Lua configs.
 
 ### ✅ Docs — AGENTS.md refreshed to match the shipped code (done, 2026-10-19)
 

@@ -24,6 +24,13 @@ This is the `~/.config/quickshell/ii` config directory.
   system awake on a fresh boot / new Hyprland instance, without toggling the
   quick toggle each time. On a same-instance reload the persisted state is
   restored instead (`services/Idle.qml`).
+- **Startup defaults** (Settings → Custom) — **pointer size** (`pointer.size`)
+  and **boot volume** (`audio.bootVolume`). Both are applied live and persisted
+  into `~/.config/hypr/custom/{env,execs}.lua` by
+  `scripts/hyprland/boot-defaults.sh`, so Hyprland applies them on the next boot
+  without Quickshell. Hyprland 0.57 has no `cursor:size` option, so the size
+  goes through `hyprctl setcursor <theme> <px>`; the volume is ramped in 5 %
+  steps so the shell's earbang protection does not revert the jump.
 
 ## Prerequisites
 

@@ -14,7 +14,8 @@ ContentPage {
         wrapMode: Text.Wrap
         color: Appearance.colors.colSubtext
         font.pixelSize: Appearance.font.pixelSize.small
-        text: Translation.tr("Features specific to this fork: network speed, keep awake, and transparency")
+        text: Translation.tr(
+                  "Features specific to this fork: network speed, pointer size, boot volume, keep awake, and transparency")
     }
 
     ContentSection {
@@ -101,6 +102,46 @@ ContentPage {
             wrapMode: TextEdit.NoWrap
             onTextChanged: {
                 Config.options.bar.netSpeed.monitor = text;
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "rocket_launch"
+        title: Translation.tr("Startup defaults")
+
+        ConfigSpinBox {
+            icon: "mouse"
+            text: Translation.tr("Pointer size (px)")
+            value: Config.options.pointer.size
+            from: 10
+            to: 64
+            stepSize: 1
+            onValueChanged: {
+                if (Math.round(value) === Config.options.pointer.size)
+                    return;
+                BootDefaults.setPointerSize(value);
+            }
+            StyledToolTip {
+                text: Translation.tr("Applied at startup and saved to ~/.config/hypr/custom/env.lua")
+            }
+        }
+
+        ConfigSpinBox {
+            icon: "volume_up"
+            text: Translation.tr("Boot volume (%)")
+            value: Config.options.audio.bootVolume
+            from: 0
+            to: 100
+            stepSize: 1
+            onValueChanged: {
+                if (Math.round(value) === Config.options.audio.bootVolume)
+                    return;
+                BootDefaults.setBootVolume(value);
+            }
+            StyledToolTip {
+                text: Translation.tr(
+                          "Applied to the default audio sink at startup and saved to ~/.config/hypr/custom/execs.lua")
             }
         }
     }

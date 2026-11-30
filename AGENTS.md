@@ -19,6 +19,13 @@ Deliberate deviations from upstream (both data-driven, defaults live in
   `/proc/net/dev` for the default-route interface.
 - **Idle** — `idle.inhibitByDefault` keeps the system awake on a fresh boot /
   new Hyprland instance, without toggling the quick toggle each time.
+- **Startup defaults** — `pointer.size` (Hyprland 0.57 has no `cursor:size`
+  option, so `hyprctl setcursor` is used) and `audio.bootVolume` (default sink
+  volume on boot). Both are applied live and persisted into the user's
+  `~/.config/hypr/custom/{env,execs}.lua` by
+  `scripts/hyprland/boot-defaults.sh`, so they survive reboots and
+  dots-hyprland updates. The volume ramp walks 5 % steps to stay under the
+  earbang-protection threshold.
 - **Settings → Custom page** — `modules/settings/CustomConfig.qml` collects every
   fork-specific surface in one page: **Net speed** (moved from Settings → Bar),
   **Idle** keep-awake (moved from Settings → General), and **Transparency**
@@ -76,6 +83,7 @@ visible *without hovering*, which is why the old standalone
 | `modules/settings/BarConfig.qml` | Settings → Bar → "Net speed" section |
 | `modules/common/Config.qml` | `bar.netSpeed.*` option tree (`enable`, `updateInterval`, `bits`, `compact`, `downloadColor`, `uploadColor`, `monitor`) |
 | `services/Idle.qml` + `modules/settings/GeneralConfig.qml` | `idle.inhibitByDefault` — seeds the inhibitor on a new instance, restores persisted state on a same-instance reload |
+| `services/BootDefaults.qml` + `scripts/hyprland/boot-defaults.sh` | `pointer.size` / `audio.bootVolume` — applies live + persists into `~/.config/hypr/custom/{env,execs}.lua` (managed `bariska-boot-defaults: volume` block); Settings → Custom → "Startup defaults" |
 
 ## Conventions
 

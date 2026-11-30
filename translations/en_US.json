@@ -648,5 +648,10 @@
   "Background = bar/sidebar, content = buttons/cards inside": "Background = bar/sidebar, content = buttons/cards inside",
   "Custom: background %1%, content %2%": "Custom: background %1%, content %2%",
   "Custom": "Custom",
-  "Features specific to this fork: network speed, keep awake, and transparency": "Features specific to this fork: network speed, keep awake, and transparency"
+  "Features specific to this fork: network speed, pointer size, boot volume, keep awake, and transparency": "Features specific to this fork: network speed, pointer size, boot volume, keep awake, and transparency",
+  "Startup defaults": "Startup defaults",
+  "Pointer size (px)": "Pointer size (px)",
+  "Applied at startup and saved to ~/.config/hypr/custom/env.lua": "Applied at startup and saved to ~/.config/hypr/custom/env.lua",
+  "Boot volume (%)": "Boot volume (%)",
+  "Applied to the default audio sink at startup and saved to ~/.config/hypr/custom/execs.lua": "Applied to the default audio sink at startup and saved to ~/.config/hypr/custom/execs.lua"
 }

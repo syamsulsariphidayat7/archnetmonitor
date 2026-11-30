@@ -523,5 +523,10 @@
   "Background = bar/sidebar, content = buttons/cards inside": "Latar = bar/sidebar, konten = tombol/kartu di dalamnya",
   "Custom: background %1%, content %2%": "Kustom: latar %1%, konten %2%",
   "Custom": "Kustom",
-  "Features specific to this fork: network speed, keep awake, and transparency": "Fitur khusus fork ini: kecepatan jaringan, tetap bangun, dan transparansi"
+  "Features specific to this fork: network speed, pointer size, boot volume, keep awake, and transparency": "Fitur khusus fork ini: kecepatan jaringan, ukuran pointer, volume saat boot, tetap bangun, dan transparansi",
+  "Startup defaults": "Default saat boot",
+  "Pointer size (px)": "Ukuran pointer (px)",
+  "Applied at startup and saved to ~/.config/hypr/custom/env.lua": "Diterapkan saat boot dan disimpan ke ~/.config/hypr/custom/env.lua",
+  "Boot volume (%)": "Volume saat boot (%)",
+  "Applied to the default audio sink at startup and saved to ~/.config/hypr/custom/execs.lua": "Diterapkan ke sink audio default saat boot dan disimpan ke ~/.config/hypr/custom/execs.lua"
 }

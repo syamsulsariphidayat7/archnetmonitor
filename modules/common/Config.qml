@@ -140,6 +140,7 @@ Singleton {
             }
 
             property JsonObject audio: JsonObject {
+                property int bootVolume: 80 // % of the default sink, applied on boot
                 // Values in %
                 property JsonObject protection: JsonObject {
                     // Prevent sudden bangs
@@ -445,6 +446,10 @@ Singleton {
                 property bool orderRightLeft: false
                 property bool orderBottomUp: false
                 property bool centerIcons: true
+            }
+
+            property JsonObject pointer: JsonObject {
+                property int size: 18 // Applied with `hyprctl setcursor <theme> <px>`
             }
 
             property JsonObject regionSelector: JsonObject {
