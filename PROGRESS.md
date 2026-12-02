@@ -255,6 +255,11 @@ Hasil audit setelah M3. Empat commit: `884ae28`, `d7adffe`, `63bddb1`, `f2ee968`
   (fastfetch, fish, kitty, hypr/custom). `install.sh` deploys both quickshell
   config and system dotfiles. `env.lua` and `execs.lua` remain managed by M6
   boot-defaults and are not committed to the repo.
+- **2026-12-02: Super+T keybind for Telegram.** Keybinding `SUPER + T`
+  added to `dotfiles/hypr/custom/keybinds.lua` using binary name `Telegram`
+  (not `telegram-desktop`). Upstream terminal binding on `Super+T` disabled
+  at `hyprland/keybinds.lua:346`. Documented in `DIFFERENCES.md` and
+  `README.md` under hypr/custom/keybinds.lua section.
 
 ## Backlog (ideas, not commitments)
 

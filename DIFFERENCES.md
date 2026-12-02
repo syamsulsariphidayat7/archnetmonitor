@@ -96,12 +96,14 @@ This document lists all changes made in this fork compared to the upstream
 - `config.jsonc` — custom icons, colors, arch3 logo, tree-style layout
 
 ### **fish/**
-- `config.fish` — starship prompt, alias `q`/`clear`/`pamcan`, fastfetch greeting, typer animation, kitty sequences cache
+- `config.fish` — starship prompt, alias `q`/`clear`/`pamcan`/`celar`/`claer`, fastfetch greeting, typer animation, `ls` → `eza --icons=auto`, `ssh` → `kitten ssh`, kitty sequences cache
 - `conf.d/local-bin-path.fish` — add `~/.local/bin` to PATH
 - `functions/dhor.fish` — update/run `/srv/http/me-cli-sunset`
 - `functions/end4.fish` — updater `~/dots-hyprland` with counter
 - `functions/orphan-clean.fish` — remove pacman orphans
 - `functions/web.fish` — shortcut `cd /srv/http`
+- `typer` — typing animation function used by `fish_greeting`
+- `fish_greeting` — custom greeting showing `whoami`, `hostname`, and date
 
 ### **kitty/**
 - `kitty.conf` — JetBrains Mono Nerd Font 10pt, beam cursor, padding 21.75, Ctrl+F search keybind, fish shell
@@ -109,9 +111,14 @@ This document lists all changes made in this fork compared to the upstream
 
 ### **hypr/custom/**
 - `general.lua` — monitor setup (DP-1 1280x800@59.81, HDMI-A-1 1920x1080@74.97)
-- `keybinds.lua` — Ctrl+Super+Alt+/ = edit keybinds file, Super+Space = Brave browser, Super+T = Telegram
+- `keybinds.lua` — Ctrl+Super+Alt+/ = edit keybinds file, Super+Space = Brave browser, Super+T = Telegram (upstream terminal binding disabled at line 346)
 - `rules.lua` — window opacity rules (default active 0.9 / inactive 0.8, kitty 0.8 / 0.7)
 - `variables.lua` — (empty placeholder)
+- `scripts/` — subdirectory (contents not yet documented)
+
+### **opencode/**
+- `opencode.json` — OpenCode config (model: omniroute/MyCombo, permissions, providers)
+- `AGENTS.global.md` — global agent instructions (stack research, session recovery, design tokens)
 
 ### **opencode/**
 - `opencode.json` — OpenCode config (model: omniroute/MyCombo, permissions, providers)
