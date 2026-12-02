@@ -109,7 +109,7 @@ This document lists all changes made in this fork compared to the upstream
 
 ### **hypr/custom/**
 - `general.lua` — monitor setup (DP-1 1280x800@59.81, HDMI-A-1 1920x1080@74.97)
-- `keybinds.lua` — Ctrl+Super+Alt+/ = edit keybinds file, Super+Space = Brave browser
+- `keybinds.lua` — Ctrl+Super+Alt+/ = edit keybinds file, Super+Space = Brave browser, Super+T = Telegram
 - `rules.lua` — window opacity rules (default active 0.9 / inactive 0.8, kitty 0.8 / 0.7)
 - `variables.lua` — (empty placeholder)
 

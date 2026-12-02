@@ -35,7 +35,7 @@ This is the `~/.config/quickshell/ii` config directory.
   - **fastfetch/** — `config.jsonc` (custom icons, colors, arch3 logo, tree-style layout)
   - **fish/** — `config.fish` (starship, alias `q`/`clear`/`pamcan`, fastfetch greeting, typer animation), `conf.d/local-bin-path.fish`, `functions/` (dhor, end4, orphan-clean, web)
   - **kitty/** — `kitty.conf` (JetBrains Mono 10pt, beam cursor, padding 21.75, Ctrl+F search), kittens (scroll_mark.py, search.py)
-  - **hypr/custom/** — `general.lua` (monitor setup: DP-1 + HDMI-A-1), `keybinds.lua` (Ctrl+Super+Alt+/ = edit, Super+Space = Brave), `rules.lua` (window opacity: default 0.9/0.8, kitty 0.8/0.7), `variables.lua`
+  - **hypr/custom/** — `general.lua` (monitor setup: DP-1 + HDMI-A-1), `keybinds.lua` (Ctrl+Super+Alt+/ = edit, Super+Space = Brave, Super+T = Telegram), `rules.lua` (window opacity: default 0.9/0.8, kitty 0.8/0.7), `variables.lua`
   - **opencode/** — `opencode.json` (model: omniroute/MyCombo, permissions, providers), `AGENTS.global.md` (global agent instructions)
 
 ## Prerequisites
