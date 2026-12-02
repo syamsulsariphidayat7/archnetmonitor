@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // "model": "omniroute/Bariska",
+  // "model": "opencode/deepseek-v4.1-flash-free",
+  "model": "omniroute/MyCombo",
+  "instructions": ["~/.config/opencode/AGENTS.global.md"],
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "allow",
+      "git commit*": "ask",
+      "git push*": "ask"
+    }
+  },
+  "provider": {
+    "omniroute": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OmniRoute",
+      "options": {
+        "baseURL": "http://localhost:20128/v1",
+        "apiKey": "{env:OMNIROUTE_API_KEY}"
+      },
+      "models": {
+        "MyCombo": { "name": "MyCombo" },
+        "BeatApi": { "name": "BeatApi" },
+        "AgentRouter": { "name": "AgentRouter" },
+        "Antigravity": { "name": "Antigravity" },
+        "Kiro": { "name": "Kiro" },
+        "TokenHarbor": { "name": "TokenHarbor" },
+        "ApiNex": { "name": "ApiNex" },
+        "XingChi": { "name": "XingChi" },
+        "WusRouter": { "name": "WusRouter" },
+        "Bariska": { "name": "Bariska" },
+        "Bariska Uncensored": { "name": "Bariska Uncensored" }
+      }
+    },
+    "omniroute-responses": {
+      "npm": "@ai-sdk/openai",
+      "name": "OmniRoute (Responses API)",
+      "options": {
+        "baseURL": "http://localhost:20128/v1",
+        "apiKey": "{env:OMNIROUTE_API_KEY}"
+      },
+      "models": {
+        "agentrouter/deepseek-v4.1-flash": { "name": "deepseek-v4.1-flash" },
+        "agentrouter/gpt-6.2-sol": { "name": "GPT-6.2 Sol" }
+      }
+    }
+  }
+}

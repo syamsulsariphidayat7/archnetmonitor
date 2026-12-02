@@ -61,6 +61,12 @@ if [ -d "$src/dotfiles" ]; then
         echo "✓ hypr/custom → $config_home/hypr/custom/ (env.lua & execs.lua skipped)"
     fi
     
+    # OpenCode
+    if [ -d "$src/dotfiles/opencode" ]; then
+        rsync -a "$src/dotfiles/opencode/" "$config_home/opencode/"
+        echo "✓ opencode → $config_home/opencode/"
+    fi
+    
     echo
     echo "✓ All dotfiles deployed"
 else

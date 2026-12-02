@@ -113,6 +113,10 @@ This document lists all changes made in this fork compared to the upstream
 - `rules.lua` — window opacity rules (default active 0.9 / inactive 0.8, kitty 0.8 / 0.7)
 - `variables.lua` — (empty placeholder)
 
+### **opencode/**
+- `opencode.json` — OpenCode config (model: omniroute/MyCombo, permissions, providers)
+- `AGENTS.global.md` — global agent instructions (stack research, session recovery, design tokens)
+
 **NOT deployed** (managed by M6 boot-defaults):
 - `env.lua` — cursor theme/size (written by BootDefaults.qml)
 - `execs.lua` — boot hooks with managed blocks (volume ramp)
