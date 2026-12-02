@@ -54,7 +54,11 @@ cd archnetmonitor
 ```
 
 `install.sh` symlinks this repo to `~/.config/quickshell/ii` (backing up any
-existing directory to `ii.bak.<timestamp>`).
+existing directory to `ii.bak.<timestamp>`) and deploys system dotfiles
+(fastfetch, fish, kitty, hypr/custom) to their respective config directories.
+
+> **Note:** `hypr/custom/env.lua` and `execs.lua` are managed by the
+> `boot-defaults.sh` script (M6) and are not deployed by install.sh.
 
 ## Run
 

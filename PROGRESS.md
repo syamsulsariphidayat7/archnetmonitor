@@ -3,7 +3,7 @@
 Phase tracker for this repo. Update after each milestone. Current phase:
 **Development**.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-02
 
 ## Phase tracker
 
@@ -250,6 +250,11 @@ Hasil audit setelah M3. Empat commit: `884ae28`, `d7adffe`, `63bddb1`, `f2ee968`
   family was considered and deliberately rejected by the repo owner (the
   waffle family is not used). Backlog items referencing waffle were removed
   so this file stays honest about the project's direction.
+- **2026-12-02: System dotfiles integrated into repo.** Backup at
+  `/mnt/data/Compressed/Arch Backup` is now managed in `dotfiles/`
+  (fastfetch, fish, kitty, hypr/custom). `install.sh` deploys both quickshell
+  config and system dotfiles. `env.lua` and `execs.lua` remain managed by M6
+  boot-defaults and are not committed to the repo.
 
 ## Backlog (ideas, not commitments)
 
